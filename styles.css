@@ -6,11 +6,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit}
 button:focus-visible,a:focus-visible{outline:2px solid #bdaaff;outline-offset:4px}
 [hidden]{display:none!important}
-.shell{position:relative;overflow:clip;width:min(100%,402px);min-height:874px;margin:auto;background:linear-gradient(175deg,#11101a 0%,#0a090f 44%,#100c1a 100%);box-shadow:0 0 100px #050309a8}
+.shell{position:relative;display:flex;flex-direction:column;overflow:clip;width:min(100%,402px);min-height:874px;margin:auto;background:linear-gradient(175deg,#11101a 0%,#0a090f 44%,#100c1a 100%);box-shadow:0 0 100px #050309a8}
 .bar{position:relative;z-index:2;padding:max(72px,calc(env(safe-area-inset-top) + 10px)) 8px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#100f17;border-bottom:1px solid #ffffff10}
 .brand{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:720;line-height:1;letter-spacing:-.25px}
 .star{display:block;flex:none;width:24px;height:24px;background:linear-gradient(100deg,#00b8f4 0%,#378dfd 53%,#8966ff 100%);clip-path:path("M 11.1 1.5 C 11.3 .6 12.7 .6 12.9 1.5 L 14.8 8.5 Q 15 9.1 15.6 9.3 L 22.6 11.1 C 23.5 11.3 23.5 12.7 22.6 12.9 L 15.6 14.7 Q 15 14.9 14.8 15.5 L 12.9 22.5 C 12.7 23.4 11.3 23.4 11.1 22.5 L 9.2 15.5 Q 9 14.9 8.4 14.7 L 1.4 12.9 C .5 12.7 .5 11.3 1.4 11.1 L 8.4 9.3 Q 9 9.1 9.2 8.5 Z")}
-.feed{padding:15px 16px max(22px,env(safe-area-inset-bottom))}
+.feed{padding:15px 16px 14px}
 h1,h2,p{margin:0}
 h1{font-size:clamp(23px,7vw,28px);letter-spacing:-1.5px;line-height:1.05;font-weight:820}
 .deck{position:relative;margin:0 auto 36px;width:min(100%,325px);aspect-ratio:9 / 16}
@@ -50,6 +50,15 @@ h1{font-size:clamp(23px,7vw,28px);letter-spacing:-1.5px;line-height:1.05;font-we
 .pass-arrow{font-size:19px}
 .go{--swipe-direction:-1;background:linear-gradient(90deg,#00b9f5 0%,#478af7 54%,#8364ff 100%);color:white}
 .instructions{margin-top:12px;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.1px}
+.recommendations-updated{
+  margin-top:auto;
+  padding:0 8px max(12px,env(safe-area-inset-bottom));
+  color:var(--muted);
+  font-size:clamp(9px,2.5vw,10px);
+  line-height:1.35;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
 .tiktok-handoff{
   position:fixed;
   inset:auto 0 0;
@@ -62,7 +71,7 @@ h1{font-size:clamp(23px,7vw,28px);letter-spacing:-1.5px;line-height:1.05;font-we
   background:#171421;
   color:#f7f5ff;
 }
-.tiktok-handoff-content{display:grid;gap:8px}
+.tiktok-handoff-content form{margin:10px 0 0}
 .tiktok-handoff-content:focus{outline:none}
 .tiktok-handoff::backdrop{background:#08070cbf}
 .tiktok-handoff a,.tiktok-handoff button{
