@@ -4,15 +4,28 @@ const card = byId('card');
 const surface = byId('surface');
 const player = byId('player');
 const skipButton = byId('skip');
-const remixButton = byId('remix');
-const handoff = byId('tiktok-handoff');
-const appLink = byId('tiktok-app-link');
+const remixLink = byId('remix');
+const userAgent = navigator.userAgent;
+const isAndroidChrome = /Android/i.test(userAgent) &&
+  /Chrome\//.test(userAgent) && !/\bwv\b/.test(userAgent);
 let index = 0;
 let drag;
 let animation;
 
+function remixDestination({id, creator}) {
+  const path = creator ? '/@' + creator + '/video/' + id : '/share/video/' + id;
+  const postUrl = origin + path;
+  if (!isAndroidChrome) return postUrl;
+
+  return 'intent://www.tiktok.com' + path +
+    '#Intent;scheme=https;package=com.zhiliaoapp.musically;S.browser_fallback_url=' +
+    encodeURIComponent(postUrl) + ';end';
+}
+
 function renderTrend() {
-  const videoUrl = origin + '/player/v1/' + videos[index].id + '?autoplay=1&loop=1&music_info=1&description=1&controls=1&volume_control=1&play_button=0&progress_bar=0&timestamp=0&fullscreen_button=0&closed_caption=0';
+  const video = videos[index];
+  remixLink.href = remixDestination(video);
+  const videoUrl = origin + '/player/v1/' + video.id + '?autoplay=1&loop=1&music_info=1&description=1&controls=1&volume_control=1&play_button=0&progress_bar=0&timestamp=0&fullscreen_button=0&closed_caption=0';
   if (player.src !== videoUrl) player.src = videoUrl;
 }
 
@@ -28,7 +41,7 @@ function translateCard(x, transition = '') {
 function updateSwipeButtons(x) {
   const progress = Math.min(1, Math.abs(x) / swipeThreshold());
   skipButton.style.setProperty('--swipe-progress', x < 0 ? progress : 0);
-  remixButton.style.setProperty('--swipe-progress', x > 0 ? progress : 0);
+  remixLink.style.setProperty('--swipe-progress', x > 0 ? progress : 0);
 }
 
 function resetGesture() {
@@ -53,34 +66,6 @@ function nextTrend() {
   }, reduced ? 0 : 190);
 }
 
-function openInTikTok() {
-  if (animation || handoff.open) return;
-  resetGesture();
-  const {id, creator} = videos[index];
-  const path = creator ? '/@' + creator + '/video/' + id : '/share/video/' + id;
-  const postUrl = origin + path;
-  const userAgent = navigator.userAgent;
-  const isAppleMobile = /iPhone|iPad|iPod/i.test(userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (isAppleMobile) {
-    appLink.href = postUrl;
-    handoff.showModal();
-    return;
-  }
-
-  const isAndroidChrome = /Android/i.test(userAgent) &&
-    /Chrome\//.test(userAgent) && !/\bwv\b/.test(userAgent);
-  if (isAndroidChrome) {
-    const fallback = encodeURIComponent(postUrl);
-    const intent = 'intent://www.tiktok.com' + path +
-      '#Intent;scheme=https;package=com.zhiliaoapp.musically;S.browser_fallback_url=' + fallback + ';end';
-    window.location.assign(intent);
-    return;
-  }
-
-  window.location.assign(postUrl);
-}
-
 surface.addEventListener('pointerdown', event => {
   if (animation || drag || !event.isPrimary || event.button !== 0) return;
   drag = {id:event.pointerId, x:event.clientX, y:event.clientY};
@@ -102,7 +87,7 @@ surface.addEventListener('pointerup', event => {
     if (x < 0) {
       updateSwipeButtons(x);
       nextTrend();
-    } else openInTikTok();
+    } else remixLink.click();
   } else {
     translateCard(0, 'transform 170ms ease-out');
     updateSwipeButtons(0);
@@ -113,10 +98,16 @@ for (const event of ['pointercancel','lostpointercapture']) {
 }
 
 skipButton.onclick = nextTrend;
-remixButton.onclick = openInTikTok;
+remixLink.onclick = event => {
+  if (animation) {
+    event.preventDefault();
+    return;
+  }
+  resetGesture();
+};
 document.addEventListener('keydown', event => {
-  if (handoff.open || event.altKey || event.metaKey || event.ctrlKey || event.repeat) return;
+  if (event.altKey || event.metaKey || event.ctrlKey || event.repeat) return;
   if (event.key === 'ArrowLeft') nextTrend();
-  if (event.key === 'ArrowRight') openInTikTok();
+  if (event.key === 'ArrowRight') remixLink.click();
 });
 renderTrend();
