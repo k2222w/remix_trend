@@ -26,4 +26,4 @@ python3 -m http.server 8080
 
 ## 视频播放
 
-视频使用官方 `player/v1` iframe，容器为 9:16，最大宽度 325px。链接使用 `autoplay=1&loop=1&music_info=1&description=1&controls=0`。播放器配置为显示音乐信息和帖子说明。可以在整张卡片上左右滑动，也可点击下方按钮。横滑时，对应的按钮会向上浮起。[TikTok Embed Player 文档](https://developers.tiktok.com/docs/zh-Hans/embed-player)
+视频使用官方 `player/v1` iframe，容器为 9:16，最大宽度 325px。链接使用 `autoplay=1&loop=1&music_info=1&description=1&controls=1&volume_control=1&play_button=0&progress_bar=0&timestamp=0&fullscreen_button=0&closed_caption=0`。播放器配置为显示音乐信息和帖子说明。可点击播放器原生音量按钮切换静音，也可在卡片其余区域左右滑动或点击下方按钮。横滑时，对应的按钮会向上浮起。[TikTok Embed Player 文档](https://developers.tiktok.com/docs/zh-Hans/embed-player)

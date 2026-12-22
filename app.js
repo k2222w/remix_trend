@@ -17,7 +17,7 @@ let animation;
 let selectedTile;
 
 function renderTrend() {
-  const videoUrl = origin + '/player/v1/' + videoIds[index] + '?autoplay=1&loop=1&music_info=1&description=1&controls=0';
+  const videoUrl = origin + '/player/v1/' + videoIds[index] + '?autoplay=1&loop=1&music_info=1&description=1&controls=1&volume_control=1&play_button=0&progress_bar=0&timestamp=0&fullscreen_button=0&closed_caption=0';
   if (player.src !== videoUrl) player.src = videoUrl;
 }
 
