@@ -1,23 +1,16 @@
 const byId = id => document.getElementById(id);
 const origin = 'https://www.tiktok.com';
-const feed = byId('feed');
-const album = byId('album');
 const card = byId('card');
 const surface = byId('surface');
-const albumGrid = byId('album-grid');
-const albumTiles = [...albumGrid.querySelectorAll('.album-tile')];
-const albumFilter = byId('album-filter');
-const albumStatus = byId('album-status');
 const player = byId('player');
 const skipButton = byId('skip');
 const remixButton = byId('remix');
 let index = 0;
 let drag;
 let animation;
-let selectedTile;
 
 function renderTrend() {
-  const videoUrl = origin + '/player/v1/' + videoIds[index] + '?autoplay=1&loop=1&music_info=1&description=1&controls=1&volume_control=1&play_button=0&progress_bar=0&timestamp=0&fullscreen_button=0&closed_caption=0';
+  const videoUrl = origin + '/player/v1/' + videos[index].id + '?autoplay=1&loop=1&music_info=1&description=1&controls=1&volume_control=1&play_button=0&progress_bar=0&timestamp=0&fullscreen_button=0&closed_caption=0';
   if (player.src !== videoUrl) player.src = videoUrl;
 }
 
@@ -46,50 +39,24 @@ function resetGesture() {
 }
 
 function nextTrend() {
-  if (animation || feed.hidden) return;
+  if (animation) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   translateCard(-Math.min(innerWidth, 520), 'transform 190ms ease-in');
   animation = setTimeout(() => {
     animation = null;
-    index = (index + 1) % videoIds.length;
+    index = (index + 1) % videos.length;
     translateCard(0);
     updateSwipeButtons(0);
     renderTrend();
   }, reduced ? 0 : 190);
 }
 
-function selectAlbumTile(tile) {
-  selectedTile?.setAttribute('aria-pressed', 'false');
-  selectedTile = tile;
-  selectedTile?.setAttribute('aria-pressed', 'true');
-  albumStatus.textContent = selectedTile ? '1 photo selected' : '';
-}
-
-function filterAlbum(showCharacters) {
-  albumFilter.setAttribute('aria-pressed', String(showCharacters));
-  for (const tile of albumTiles) {
-    tile.hidden = showCharacters && !tile.hasAttribute('data-character');
-  }
-  if (selectedTile?.hidden) selectAlbumTile(null);
-  albumGrid.scrollTop = 0;
-}
-
-function openAlbum() {
-  if (feed.hidden || animation) return;
+function openInTikTok() {
+  if (animation) return;
   resetGesture();
-  player.removeAttribute('src');
-  selectAlbumTile(null);
-  filterAlbum(false);
-  feed.hidden = true;
-  album.hidden = false;
-  byId('album-sheet').focus({preventScroll:true});
-}
-
-function returnToFeed() {
-  album.hidden = true;
-  feed.hidden = false;
-  renderTrend();
-  remixButton.focus({preventScroll:true});
+  const {id, creator} = videos[index];
+  const path = creator ? '/@' + creator + '/video/' + id : '/share/video/' + id;
+  window.location.assign(origin + path);
 }
 
 surface.addEventListener('pointerdown', event => {
@@ -113,7 +80,7 @@ surface.addEventListener('pointerup', event => {
     if (x < 0) {
       updateSwipeButtons(x);
       nextTrend();
-    } else openAlbum();
+    } else openInTikTok();
   } else {
     translateCard(0, 'transform 170ms ease-out');
     updateSwipeButtons(0);
@@ -124,16 +91,10 @@ for (const event of ['pointercancel','lostpointercapture']) {
 }
 
 skipButton.onclick = nextTrend;
-remixButton.onclick = openAlbum;
-byId('back').onclick = returnToFeed;
-albumFilter.onclick = () => filterAlbum(albumFilter.getAttribute('aria-pressed') !== 'true');
-for (const tile of albumTiles) {
-  tile.onclick = () => selectAlbumTile(selectedTile === tile ? null : tile);
-}
+remixButton.onclick = openInTikTok;
 document.addEventListener('keydown', event => {
   if (event.altKey || event.metaKey || event.ctrlKey || event.repeat) return;
-  if (!feed.hidden && event.key === 'ArrowLeft') nextTrend();
-  if (!feed.hidden && event.key === 'ArrowRight') openAlbum();
-  if (!album.hidden && event.key === 'Escape') returnToFeed();
+  if (event.key === 'ArrowLeft') nextTrend();
+  if (event.key === 'ArrowRight') openInTikTok();
 });
 renderTrend();

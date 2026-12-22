@@ -18,48 +18,17 @@
   <div class="deck">
     <article class="card" id="card" aria-label="Remix video card">
       <div style="position:relative;width:100%;max-width:325px;margin:0 auto;aspect-ratio:9 / 16;">
-        <iframe id="player" style="position:absolute;inset:0;width:100%;height:100%;border:0;" src="https://www.tiktok.com/player/v1/7722203446715370772?autoplay=1&amp;loop=1&amp;music_info=1&amp;description=1&amp;controls=1&amp;volume_control=1&amp;play_button=0&amp;progress_bar=0&amp;timestamp=0&amp;fullscreen_button=0&amp;closed_caption=0" title="TikTok video" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+        <iframe id="player" style="position:absolute;inset:0;width:100%;height:100%;border:0;" src="https://www.tiktok.com/player/v1/7722204200498728213?autoplay=1&amp;loop=1&amp;music_info=1&amp;description=1&amp;controls=1&amp;volume_control=1&amp;play_button=0&amp;progress_bar=0&amp;timestamp=0&amp;fullscreen_button=0&amp;closed_caption=0" title="TikTok video" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
       </div>
       <div class="surface" id="surface" aria-hidden="true"></div>
     </article>
   </div>
   <div class="actions">
     <button class="action pass" id="skip"><span class="pass-arrow" aria-hidden="true">←</span> Next</button>
-    <button class="action go" id="remix">Remix</button>
+    <button class="action go" id="remix" aria-label="Remix in TikTok">Remix</button>
   </div>
-  <p class="instructions">Swipe the card · Left to skip, right to remix</p>
+  <p class="instructions">Swipe the card · Left for next, right to open in TikTok</p>
 </section>
-<div id="album" class="album" hidden>
-  <section class="album-sheet" id="album-sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="album-title">
-    <header class="album-header">
-      <button class="album-close" id="back" type="button" aria-label="Close photo library">×</button>
-      <h2 id="album-title">Recents</h2>
-      <button class="album-filter" id="album-filter" type="button" aria-pressed="false">
-        <span class="album-avatar" aria-hidden="true"></span> Characters
-      </button>
-    </header>
-    <p class="album-hint">Try a person or animal</p>
-    <div id="album-grid" class="album-grid" aria-label="Demo photos">
-      <button class="album-tile" type="button" aria-label="Orange cat on a blanket" aria-pressed="false" data-character style="--tile-x:0;--tile-y:0"></button>
-      <button class="album-tile" type="button" aria-label="Portrait at a café" aria-pressed="false" data-character style="--tile-x:1;--tile-y:0"></button>
-      <button class="album-tile" type="button" aria-label="Shiba on a sunny walk" aria-pressed="false" data-character style="--tile-x:2;--tile-y:0"></button>
-      <button class="album-tile" type="button" aria-label="Glasses on a wooden table" aria-pressed="false" style="--tile-x:3;--tile-y:0"></button>
-      <button class="album-tile" type="button" aria-label="Tangerine in a bowl" aria-pressed="false" style="--tile-x:0;--tile-y:1"></button>
-      <button class="album-tile" type="button" aria-label="Portrait by a window" aria-pressed="false" data-character style="--tile-x:1;--tile-y:1"></button>
-      <button class="album-tile" type="button" aria-label="Greenery outside a café" aria-pressed="false" style="--tile-x:2;--tile-y:1"></button>
-      <button class="album-tile" type="button" aria-label="Folded sweater" aria-pressed="false" style="--tile-x:3;--tile-y:1"></button>
-      <button class="album-tile" type="button" aria-label="Sleeping cat" aria-pressed="false" data-character style="--tile-x:0;--tile-y:2"></button>
-      <button class="album-tile" type="button" aria-label="Iced coffee" aria-pressed="false" style="--tile-x:1;--tile-y:2"></button>
-      <button class="album-tile" type="button" aria-label="Sunset through the window" aria-pressed="false" style="--tile-x:2;--tile-y:2"></button>
-      <button class="album-tile" type="button" aria-label="Portrait outdoors" aria-pressed="false" data-character style="--tile-x:3;--tile-y:2"></button>
-      <button class="album-tile" type="button" aria-label="Golden retriever" aria-pressed="false" data-character style="--tile-x:0;--tile-y:3"></button>
-      <button class="album-tile" type="button" aria-label="Pears on a counter" aria-pressed="false" style="--tile-x:1;--tile-y:3"></button>
-      <button class="album-tile" type="button" aria-label="Open book" aria-pressed="false" style="--tile-x:2;--tile-y:3"></button>
-      <button class="album-tile" type="button" aria-label="Cloudy beach" aria-pressed="false" style="--tile-x:3;--tile-y:3"></button>
-    </div>
-    <p id="album-status" class="album-status" role="status"></p>
-  </section>
-</div>
 </main>
 </body>
 </html>

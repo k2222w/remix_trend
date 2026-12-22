@@ -1,6 +1,6 @@
 # Trending Remixes
 
-参照抖音小程序布局制作的移动端 Web 原型，设计尺寸为 iPhone 17 Pro 的 402 × 874 CSS 像素。左滑跳过，右滑打开从底部滑入的演示相册。相册只展示内置示例图片，可点选和筛选。
+参照抖音小程序布局制作的移动端 Web 原型，设计尺寸为 iPhone 17 Pro 的 402 × 874 CSS 像素。左滑切到下一条，右滑或点 Remix 打开当前视频的 TikTok 原帖。
 
 ## 运行
 
@@ -14,15 +14,16 @@ python3 -m http.server 8080
 
 ## 视频配置
 
-`trends.js` 中的 `videoIds` 数组保存 TikTok 视频 ID，顺序就是卡片出现顺序。这批数据来自 Workbench 24 小时榜，Idea ID 聚合和跟拍视频聚合各取 50 个视频 ID 后打乱。替换首条视频时，同步更新 `index.html` 中 iframe 的初始视频 ID。
+`trends.js` 中的 `videos` 保存视频 ID 和可选的作者用户名，顺序就是卡片出现顺序。当前名单取自两组 Workbench 24 小时榜，共 100 条公开可访问且不重复的视频。
+
+每次更新榜单后，用公开的 TikTok 播放器或原帖页验证视频。遇到私密、删除或其他明确的不可用提示就跳过。只拿到视频 ID 或只看到 HTTP 200 时，还需要确认视频实际可访问。替换首条视频时，同步更新 `index.html` 中 iframe 的初始视频 ID。
 
 ## 文件说明
 
 - `index.html` 定义页面结构。
 - `styles.css` 定义布局、配色和滑动状态。
 - `trends.js` 保存卡片使用的视频 ID。
-- `app.js` 处理切卡、TikTok 播放器和演示相册。
-- `assets/album-samples.jpg` 是演示相册使用的 AI 生成缩略图。
+- `app.js` 处理切卡、TikTok 播放器和原帖跳转。
 
 ## 视频播放
 
