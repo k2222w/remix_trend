@@ -50,5 +50,29 @@ h1{font-size:clamp(23px,7vw,28px);letter-spacing:-1.5px;line-height:1.05;font-we
 .pass-arrow{font-size:19px}
 .go{--swipe-direction:-1;background:linear-gradient(90deg,#00b9f5 0%,#478af7 54%,#8364ff 100%);color:white}
 .instructions{margin-top:12px;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.1px}
+.tiktok-handoff{
+  position:fixed;
+  inset:auto 0 0;
+  width:min(100%,402px);
+  max-width:none;
+  margin:0 auto;
+  padding:16px 16px max(18px,env(safe-area-inset-bottom));
+  border:1px solid #ffffff24;
+  border-radius:20px 20px 0 0;
+  background:#171421;
+  color:#f7f5ff;
+}
+.tiktok-handoff[open]{display:grid;gap:8px}
+.tiktok-handoff::backdrop{background:#08070cbf}
+.tiktok-handoff a,.tiktok-handoff button{
+  display:grid;
+  place-items:center;
+  width:100%;
+  min-height:46px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:740;
+  text-decoration:none;
+}
 @media(max-width:401px){.shell{min-height:100dvh}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.action{transform:none}}

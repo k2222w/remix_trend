@@ -12,6 +12,10 @@ python3 -m http.server 8080
 
 启动后访问 [本地预览](http://localhost:8080)。
 
+## 手机端打开 TikTok
+
+右滑或点击 Remix 后，Android Chrome 会尝试用 Intent 打开 TikTok App 中的当前视频。如果唤起失败，Chrome 使用该视频的网页作为回退。iPhone 和 iPad 会显示「Open in TikTok」链接，由用户点击后交给系统处理。桌面及其他浏览器打开视频原帖。 [Android Intent 文档](https://developer.chrome.com/docs/android/intents) · [Apple 通用链接文档](https://developer.apple.com/documentation/Xcode/allowing-apps-and-websites-to-link-to-your-content)
+
 ## 视频配置
 
 `trends.js` 中的 `videos` 保存视频 ID 和可选的作者用户名，顺序就是卡片出现顺序。当前名单取自两组 Workbench 24 小时榜，共 100 条公开可访问且不重复的视频。

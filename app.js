@@ -5,6 +5,8 @@ const surface = byId('surface');
 const player = byId('player');
 const skipButton = byId('skip');
 const remixButton = byId('remix');
+const handoff = byId('tiktok-handoff');
+const appLink = byId('tiktok-app-link');
 let index = 0;
 let drag;
 let animation;
@@ -52,11 +54,31 @@ function nextTrend() {
 }
 
 function openInTikTok() {
-  if (animation) return;
+  if (animation || handoff.open) return;
   resetGesture();
   const {id, creator} = videos[index];
   const path = creator ? '/@' + creator + '/video/' + id : '/share/video/' + id;
-  window.location.assign(origin + path);
+  const postUrl = origin + path;
+  const userAgent = navigator.userAgent;
+  const isAppleMobile = /iPhone|iPad|iPod/i.test(userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isAppleMobile) {
+    appLink.href = postUrl;
+    handoff.showModal();
+    return;
+  }
+
+  const isAndroidChrome = /Android/i.test(userAgent) &&
+    /Chrome\//.test(userAgent) && !/\bwv\b/.test(userAgent);
+  if (isAndroidChrome) {
+    const fallback = encodeURIComponent(postUrl);
+    const intent = 'intent://www.tiktok.com' + path +
+      '#Intent;scheme=https;package=com.zhiliaoapp.musically;S.browser_fallback_url=' + fallback + ';end';
+    window.location.assign(intent);
+    return;
+  }
+
+  window.location.assign(postUrl);
 }
 
 surface.addEventListener('pointerdown', event => {
@@ -93,7 +115,7 @@ for (const event of ['pointercancel','lostpointercapture']) {
 skipButton.onclick = nextTrend;
 remixButton.onclick = openInTikTok;
 document.addEventListener('keydown', event => {
-  if (event.altKey || event.metaKey || event.ctrlKey || event.repeat) return;
+  if (handoff.open || event.altKey || event.metaKey || event.ctrlKey || event.repeat) return;
   if (event.key === 'ArrowLeft') nextTrend();
   if (event.key === 'ArrowRight') openInTikTok();
 });
