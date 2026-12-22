@@ -30,10 +30,12 @@
   <p class="instructions">Swipe the card · Left for next, right to open in TikTok</p>
 </section>
 <dialog class="tiktok-handoff" id="tiktok-handoff" aria-label="Open video in TikTok">
-  <a class="go" id="tiktok-app-link">Open in TikTok</a>
-  <form method="dialog">
-    <button class="pass" type="submit">Cancel</button>
-  </form>
+  <div class="tiktok-handoff-content" tabindex="-1" autofocus>
+    <a class="go" id="tiktok-app-link">Open in TikTok</a>
+    <form method="dialog">
+      <button class="pass" type="submit">Cancel</button>
+    </form>
+  </div>
 </dialog>
 </main>
 </body>
